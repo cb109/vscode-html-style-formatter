@@ -26,11 +26,6 @@
           "type": "string",
           "default": "python3",
           "description": "Python interpreter used to run the formatter script."
-        },
-        "htmlStyleFormatter.scriptPath": {
-          "type": "string",
-          "default": "${workspaceFolder}/vscode-format-selected-html-to-wrap-inline-css-lines-in-style-attributes.py",
-          "description": "Path to the formatter script. Supports ${workspaceFolder}."
         }
       }
     }

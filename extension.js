@@ -1,4 +1,5 @@
 const vscode = require("vscode");
+const path = require("path");
 const { spawn } = require("child_process");
 
 /**
@@ -28,13 +29,6 @@ function runFormatter(pythonPath, scriptPath, input) {
   });
 }
 
-function resolveScriptPath(rawPath, editor) {
-  const folder = vscode.workspace.getWorkspaceFolder(editor.document.uri)
-    || (vscode.workspace.workspaceFolders && vscode.workspace.workspaceFolders[0]);
-  const folderPath = folder ? folder.uri.fsPath : "";
-  return rawPath.replace(/\$\{workspaceFolder\}/g, folderPath);
-}
-
 function activate(context) {
   const disposable = vscode.commands.registerCommand(
     "htmlStyleFormatter.formatSelection",
@@ -53,10 +47,7 @@ function activate(context) {
 
       const config = vscode.workspace.getConfiguration("htmlStyleFormatter");
       const pythonPath = config.get("pythonPath", "python3");
-      const scriptPath = resolveScriptPath(
-        config.get("scriptPath", ""),
-        editor
-      );
+      const scriptPath = path.join(context.extensionPath, "format.py");
 
       const input = editor.document.getText(selection);
 

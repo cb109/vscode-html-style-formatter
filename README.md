@@ -4,8 +4,8 @@ A minimal VS Code extension. Select HTML containing inline `style="..."`
 attributes, run the command, and the selection is replaced with a version where
 each CSS declaration sits on its own indented line.
 
-It works by piping the selected text through the project's Python script:
-`vscode-format-selected-html-to-wrap-inline-css-lines-in-style-attributes.py`.
+It works by piping the selected text through the project's bundled Python script:
+`format.py`.
 
 ## Run it (development)
 
@@ -20,7 +20,6 @@ No `npm install` is required — the extension only uses built-in Node and the
 ## Settings
 
 - `htmlStyleFormatter.pythonPath` — interpreter to use (default `python3`).
-- `htmlStyleFormatter.scriptPath` — path to the formatter script. Supports
   `${workspaceFolder}`.
 
 ## Example
