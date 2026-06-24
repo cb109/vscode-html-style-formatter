@@ -20,7 +20,7 @@ No `npm install` is required — the extension only uses built-in Node and the
 ## Settings
 
 - `htmlStyleFormatter.pythonPath` — interpreter to use (default `python3`).
-  `${workspaceFolder}`.
+  `${workspaceFolder}` is supported.
 
 ## Example
 
